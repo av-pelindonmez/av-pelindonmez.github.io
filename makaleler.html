@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K3PBM76R');</script>
+<!-- End Google Tag Manager -->
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hukuki Rehber ve Makaleler | Av. Pelin Dönmez</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+    body{margin:0;font-family:'Inter',sans-serif;background:#f4f6f8;color:#2c2c2c;line-height:1.6}
+    header{background:#0b1324;color:#fff;padding:20px 0}
+    header .container{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:0 20px}
+    header h1{font-family:'Playfair Display',serif;margin:0;font-size:24px;color:#fff}
+    nav a{color:#c7a44a;margin-left:22px;text-decoration:none;font-weight:500}
+
+    .container{max-width:1200px;margin:auto;padding:40px 20px}
+
+    .section-title {text-align:center; margin-bottom:40px}
+    .section-title h2 {font-family:'Playfair Display',serif; font-size:36px; color:#0b1324; margin-bottom:10px}
+    .section-title p {max-width: 800px; margin: auto; color: #64748b;}
+
+    /* === FİLTRE BUTONLARI === */
+    .filter-container {display:flex; flex-wrap:wrap; gap:12px; margin-bottom:50px; justify-content:center}
+    .filter-btn {
+        padding:12px 24px; border:none; background:#fff; color:#0b1324; cursor:pointer; 
+        border-radius:8px; font-weight:600; box-shadow:0 4px 15px rgba(0,0,0,0.05);
+        transition:all 0.3s ease; border:1px solid #e5e7eb;
+    }
+    .filter-btn:hover, .filter-btn.active {background:#0b1324; color:#c7a44a; border-color:#0b1324; transform:translateY(-2px)}
+
+    /* === KART IZGARASI === */
+    .categories-grid {display:grid; grid-template-columns:repeat(auto-fill, minmax(350px, 1fr)); gap:30px}
+
+    .article-card {
+        background:#fff; border-radius:15px; padding:30px; 
+        box-shadow:0 10px 25px rgba(0,0,0,0.05); display:none; 
+        flex-direction:column; border-top:4px solid #c7a44a;
+        transition:transform 0.3s ease;
+    }
+    .article-card.show {display:flex}
+    .article-card:hover {transform:translateY(-8px)}
+
+    .tag {color:#c7a44a; font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px}
+    .article-card h4 {font-family:'Playfair Display',serif; font-size:22px; margin:10px 0; color:#0b1324}
+    .article-card p {font-size:15px; color:#555; flex-grow:1; margin-bottom:20px}
+    .article-card a {
+        font-weight:600; text-decoration:none; color:#0b1324; 
+        display:flex; align-items:center; gap:8px; transition:color 0.2s;
+    }
+    .article-card a:hover {color:#c7a44a}
+
+    footer{background:#0b1324; color:#c7a44a; padding:40px 0; text-align:center; margin-top:80px}
+    footer small { display: block; margin-top: 10px; color: #fff; opacity: 0.6; }
+
+    @media(max-width:768px) { .categories-grid {grid-template-columns:1fr} }
+</style>
+</head>
+
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3PBM76R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header>
+    <div class="container">
+        <h1>Av. Pelin Dönmez</h1>
+        <nav>
+            <a href="index.html">Anasayfa</a>
+            <a href="makaleler.html">Hukuki Rehber</a>
+            <a href="iletisim.html">İletişim</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <div class="section-title">
+        <h2>Hukuki Rehber</h2>
+        <p>Haklarınızı korumanız ve hukuki süreçleri anlamanız için Av. Pelin Dönmez tarafından hazırlanan güncel makaleler ve bilgilendirici içerikler.</p>
+    </div>
+
+    <div class="filter-container">
+        <button class="filter-btn active" onclick="filterSelection('all')">Tümü</button>
+        <button class="filter-btn" onclick="filterSelection('bosanma')">Aile & Boşanma</button>
+        <button class="filter-btn" onclick="filterSelection('miras')">Miras & Gayrimenkul</button>
+        <button class="filter-btn" onclick="filterSelection('ceza')">Ceza Hukuku</button>
+        <button class="filter-btn" onclick="filterSelection('is')">İş Hukuku</button>
+		<button class="filter-btn" onclick="filterSelection('icra')">İcra İflas</button>
+		<button class="filter-btn" onclick="filterSelection('tazminat')">Tazminat Hukuku</button>
+    </div>
+
+    <div class="categories-grid" id="articleGrid">
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Evlilik Öncesi Mal Sözleşmeleri</h4>
+            <p>Evlilik süresince ve sonrasında mallarının hangi kurallara göre yönetileceğini belirleyen özel hukuk sözleşmesidir</p>
+            <a href="hukuk/evlilik-oncesi-mal-sozlesmeleri.html">İncele →</a>
+        </div>
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Boşanma Hukuku Genel Rehber</h4>
+            <p>Süreçler ve genel işleyiş hakkında kapsamlı bilgi.</p>
+            <a href="bosanma-hukuku.html">İncele →</a>
+        </div>
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Anlaşmalı Boşanma Protokolü</h4>
+            <p>Protokol hazırlarken dikkat edilmesi gereken teknik detaylar.</p>
+            <a href="hukuk/anlasmali-bosanma-protokolunda-dikkat-edilmesi-gerekenler.html">İncele →</a>
+        </div>
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Velayet Davası Şartları</h4>
+            <p>Çocuğun üstün yararı ve hakim kararları.</p>
+            <a href="hukuk/velayet-davalarinda-hakim-nelere-dikkat-eder.html">İncele →</a>
+        </div>
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Velayeti Değişikliği Mümkün mü</h4>
+            <p>Çocuğun üstün yararı ve hakim kararları.</p>
+            <a href="hukuk/velayet-degisikligi-mumkun-mu.html">İncele →</a>
+        </div>
+       <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Velayet Davası ve Velayetin Değiştirilmesi</h4>
+            <p>Ergin olmayan çocuğun bakım, gözetim, eğitim ve temsil hak/yükümlülüklerinin kime bırakılacağının belirlenmesini, boşanma veya ayrılık sonrasında değişen koşullara göre velayetin diğer ebeveyne devredilmesi.</p>
+            <a href="hukuk/velayet-davasi-velayetin-degistirilmesi-veya-kaldirilmasi.html">İncele →</a>
+        </div>
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Nafaka İptal Davası</h4>
+            <p>Nafakanın kaldırılması veya azaltılması şartları.</p>
+            <a href="hukuk/nafaka-ne-zaman-kaldirilir.html">İncele →</a>
+        </div>
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Boşanma Sonrası Mal Paylaşımı</h4>
+            <p>Edinilmiş malların paylaşım esasları.</p>
+            <a href="hukuk/mal-paylasimi.html">İncele →</a>
+        </div>
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Kusur Oranı ve Tazminat</h4>
+            <p>Boşanmada tazminat miktarını belirleyen kusurlar.</p>
+            <a href="hukuk/kusur-orani.html">İncele →</a>
+        </div>
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Şiddetli Geçimsizlik</h4>
+            <p>Hangi durumlar şiddetli geçimsizlik sayılır? Yargıtay kriterleri.</p>
+            <a href="hukuk/siddetli-gecimsizlik-sebebiyle-bosanma.html">İncele →</a>
+        </div>
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Şiddet Nedeniyle Boşanma ve Tazminat Hakları</h4>
+            <p>Şiddet nedeniyle boşanma davası açarken ilk ve en kritik adım koruma tedbirleridir.</p>
+            <a href="hukuk/usak-siddet-nedeniyle-bosanma.html">İncele →</a>
+        </div>
+		<div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Boşanırsam Mallar Ne Olur?</h4>
+            <p>Mal paylaşım, süreçler ve genel işleyiş hakkında kapsamlı bilgi.</p>
+            <a href="hukuk/bosanma-mallar-nasil-paylasilir.html">İncele →</a>
+        </div>
+       <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Boşanma Davası Nasıl Açılır?</h4>
+            <p>Nereye, hangi evraklarla nasıl baş vurulur, kapsamlı bilgi.</p>
+            <a href="hukuk/bosanma-davasi-nasil-acilir.html">İncele →</a>
+        </div>
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Anlaşmalı Boşanma Davası</h4>
+            <p> Eşlerin boşanma iradeleri ile boşanmanın mali sonuçları ve çocukların durumu üzerinde tam mutabakata varmalarında açılan dava.</p>
+            <a href="hukuk/anlasmali-bosanma-davasi.html">İncele →</a>
+        </div>
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Çekişmeli Boşanma Davası</h4>
+            <p>iki eş boşanmak istese dahi velayet, nafaka, maddi ve manevi tazminat veya kusur dağılımı gibi boşanmanın sonuçları üzerinde uzlaşamamalarında açılan yargılama türüdür.</p>
+            <a href="hukuk/cekismeli-bosanma-davasi.html">İncele →</a>
+        </div>
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Nafaka Davası ve Nafaka Türleri</h4>
+            <p>Tedbir, iştirak, yoksulluk ve yardım nafakası türlerinin ayrımı, kusur ve sosyal-ekonomik durum (SED) araştırması, nafaka artırım/uyarlama davaları.</p>
+            <a href="hukuk/nafaka-davasi-ve-nafaka-turleri.html">İncele →</a>
+        </div>
+       <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Boşanmada Maddi ve Manevi Tazminat</h4>
+            <p>Menfaatleri zedelenen ya da boşanmaya sebep olan olaylar nedeniyle kişilik hakkı saldırıya uğrayan kusursuz veya daha az kusurlu eşin, kusurlu diğer eşten talep edebileceği mali güvencelerdir.</p>
+            <a href="hukuk/bosanmada-maddi-ve-manevi-tazminat.html">İncele →</a>
+        </div>
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Boşanma Davası Devam Ederken Sadakat</h4>
+            <p>Nereye, hangi evraklarla nasıl baş vurulur, kapsamlı bilgi.</p>
+            <a href="hukuk/bosanma-davasi-devam-ederken-sadakat-yukumlulugu.html">İncele →</a>
+        </div>
+  <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Uzaklaştırma kararı için başvurdum karar çıktı mı? Nasıl Öğrenirim?</h4>
+            <p>Nereye, hangi evraklarla nasıl baş vurulur, kapsamlı bilgi.</p>
+            <a href="hukuk/uzaklastirma-karari-sorgulama.html">İncele →</a>
+        </div>
+       <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Uzaklaştırma kararı nasıl alınır, nasıl kaldırılır</h4>
+            <p>Nereye, hangi evraklarla nasıl baş vurulur, kapsamlı bilgi.</p>
+            <a href="hukuk/uzaklastirma-karari-nasil-alinir.html">İncele →</a>
+        </div>
+        <div class="article-card bosanma">
+            <span class="tag">Aile Hukuku</span>
+            <h4>Yabancı Eş ile Yapılan Evliliklerde Boşanma </h4>
+            <p>Nereye, hangi evraklarla nasıl baş vurulur, kapsamlı bilgi.</p>
+            <a href="hukuk/yabanci-es-ile-yapilan-evliliklerde-bosanma.html">İncele →</a>
+        </div>
+
+        <div class="article-card miras">
+            <span class="tag">Miras Hukuku</span>
+            <h4>Miras Paylaşımı Esasları</h4>
+            <p>Yasal mirasçılar ve pay oranları.</p>
+            <a href="hukuk/miras.html">İncele →</a>
+        </div>
+        <div class="article-card miras">
+            <span class="tag">Miras Hukuku</span>
+            <h4>Vasiyetname Nasıl Hazırlanır?</h4>
+            <p>Resmi ve el yazılı vasiyetname şartları.</p>
+            <a href="hukuk/vasiyetname.html">İncele →</a>
+        </div>
+        <div class="article-card miras">
+            <span class="tag">Miras Hukuku</span>
+            <h4>Veraset İlamı Nedir?</h4>
+            <p>Mirasçıları ve miras paylarını gösteren resmi belge süreci.</p>
+            <a href="hukuk/veraset-ilami-nedir-nasil-alinir.html">İncele →</a>
+        </div>
+       <div class="article-card miras">
+            <span class="tag">Miras Hukuku</span>
+            <h4>Anne Babasına Bakan Evladın Miras Pay Hakkı</h4>
+            <p>Annesine ve Babasına Bakan Evladın Mirastan Daha Fazla Pay Alması Mümkün mü?</p>
+            <a href="hukuk/anne-babasina-bakan-evladin-miras-hakki.html">İncele →</a>
+        </div>
+         <div class="article-card miras">
+            <span class="tag">Miras Hukuku</span>
+            <h4>Mirasta Saklı Pay Nedir?</h4>
+            <p>Miras bırakanın iradesiyle dahi mirasçılarının elinden alamayacağı, kanunla koruma altına alınmış asgari miras hakkıdır.</p>
+            <a href="hukuk/mirasta-sakli-pay-nedir.html">İncele →</a>
+         </div>
+        <div class="article-card miras">
+            <span class="tag">Miras Hukuku</span>
+            <h4>Tapu İptal ve Tescil Davası Nasıl Açılır?</h4>
+            <p>Hukuka aykırı şekilde oluşturulan tapu kaydının iptal edilerek, gerçek hak sahibinin adına tescil edilmesi.</p>
+            <a href="hukuk/usak-tapu-tescil-iptal-davasi-nasil-acilir.html">İncele →</a>
+        </div>
+         <div class="article-card miras">
+            <span class="tag">Miras Hukuku</span>
+            <h4>Mirasta Mal Paylaşımı Nasıl Yapılır</h4>
+            <p>Kişinin ölümü üzerine, bu kişinin malvarlığının (terekesinin) kimlere ve nasıl intikal edeceğinin açıklaması.</p>
+            <a href="hukuk/mirascilik-ve-mirasta-mal-paylasimi.html">İncele →</a>
+        </div>
+        <div class="article-card miras">
+            <span class="tag">Gayrimenkul Hukuku</span>
+            <h4>İzale-i Şuyu (Ortaklığın Giderilmesi)</h4>
+            <p>Ortaklığın giderilmesi davaları ve satış süreci.</p>
+            <a href="hukuk/izale-i-suyu.html">İncele →</a>
+        </div>
+        <div class="article-card miras">
+            <span class="tag">Gayrimenkul Hukuku</span>
+            <h4>İzale-i Şuyu (Ortaklığın Giderilmesi) 2026 Rehber</h4>
+            <p>Ortaklığın giderilmesi davaları ve satış süreci rehberi</p>
+            <a href="hukuk/ortakligin-giderilmesi-davasi-stratejik-rehber.html">İncele →</a>
+        </div>
+        <div class="article-card miras">
+            <span class="tag">Gayrimenkul Hukuku</span>
+            <h4>Ortaklığın Giderilmesinde Tebligat</h4>
+            <p>Tebligat sorunu ve çözüm önerileri.</p>
+            <a href="hukuk/ortakligin-giderilmesinde-tebligat-sorunlari.html">İncele →</a>
+        </div>
+        <div class="article-card miras">
+            <span class="tag">Gayrimenkul Hukuku</span>
+            <h4>Kira Tahliye Davası</h4>
+            <p>İhtiyaç veya kira ödenmemesi nedeniyle tahliye süreci.</p>
+            <a href="hukuk/tahliye-davasi.html">İncele →</a>
+        </div>
+		<div class="article-card ceza">
+            <span class="tag">Ceza Hukuku</span>
+            <h4>Taciz ve Suçu Türleri</h4>
+            <p>Kişinin, fiziksel, sözlü, davranışsal veya dijital yollarla rahatsız edilmesi ve kişilik haklarının ihlal edilmesidir..</p>
+            <a href="hukuk/taciz-nedir-turleri-nelerdir.html">İncele →</a>
+        </div>
+        <div class="article-card ceza">
+            <span class="tag">Ceza Hukuku</span>
+            <h4>Sosyal Medyada Israrlı Takip Suçu ve Cezası</h4>
+            <p>Kişinin, fiziksel, sözlü, davranışsal veya dijital yollarla rahatsız edilmesi ve kişilik haklarının ihlal edilmesidir..</p>
+            <a href="hukuk/sosyal-medyada-israrli-takip.html">İncele →</a>
+        </div>
+
+        <div class="article-card ceza">
+            <span class="tag">Ceza Hukuku</span>
+            <h4>Cinsel Taciz Suçu ve Cezası</h4>
+            <p>Türk Ceza Kanunu kapsamındaki yaptırımlar ve haklar.</p>
+            <a href="hukuk/cinsel-taciz-sucu-ve-cezasi.html">İncele →</a>
+        </div>
+        <div class="article-card ceza">
+            <span class="tag">Ceza Hukuku</span>
+            <h4>Haksız Tutuklama Tazminatı</h4>
+            <p>Beraat sonrası maddi ve manevi tazminat hakkı.</p>
+            <a href="hukuk/haksiz-tutuklama.html">İncele →</a>
+        </div>
+        <div class="article-card ceza">
+            <span class="tag">Ceza Hukuku</span>
+            <h4>Adli Kontrol Kararı</h4>
+            <p>Yurt dışı çıkış yasağı ve imza yükümlülüğüne itiraz yolları.</p>
+            <a href="hukuk/adli-kontrol.html">İncele →</a>
+        </div>
+            <div class="article-card ceza">
+            <span class="tag">Ceza Hukuku</span>
+            <h4>Trafik Suçları ve Cezaları</h4>
+            <p>Trafik kuralları, can ve mal güvenliğinin sağlanması amacıyla konulmuş bağlayıcı düzenlemelerdir.</p>
+            <a href="hukuk/trafik-suclari-nelerdir-hukuki-sonuclari.html">İncele →</a>
+        </div>
+		<div class="article-card ceza">
+            <span class="tag">Ceza Hukuku</span>
+            <h4>Ölümlü Trafik Kazaları ve Hukuki Sonuçları</h4>
+            <p>Ölümlü trafik kazalarında ceza sorumluluğu nelerdir.</p>
+            <a href="hukuk/olumlu-trafik-kazalarinda-ceza-sorumlulugu-nelerdir.html">İncele →</a>
+        </div>
+		<div class="article-card ceza">
+            <span class="tag">Ceza Hukuku</span>
+            <h4>Yaralamalı Trafik Kazaları ve Hukuki Sonuçları</h4>
+            <p>Yaralamalı trafik kazalarında ceza sorumluluğu nelerdir.</p>
+            <a href="hukuk/yaralamali-trafik-kazalarinda-ceza-ve-tazminat.html">İncele →</a>
+        </div>
+		<div class="article-card ceza">
+            <span class="tag">Ceza Hukuku</span>
+            <h4>Sosyal Medyada Hakaret Suçu</h4>
+            <p>Kişinin onur, şeref ve saygınlığını rencide edebilecek somut bir fiil veya olgu isnat edilmesi ya da sövme suretiyle kişinin küçük düşürülmesidir.</p>
+            <a href="hukuk/sosyal-medyada-hakaret-sucu.html">İncele →</a>
+        </div>
+           <div class="article-card ceza">
+            <span class="tag">Ceza Hukuku</span>
+            <h4>Telefon Görüşmesini İzinsiz Kaydetmek Suç mu?</h4>
+            <p>Akıllı telefonların sağladığı imkanlarla birlikte, taraflar arasındaki uyuşmazlıklarda "ses kaydı alma" eylemi bir ispat aracı olarak sıkça kullanılmaktadır.</p>
+            <a href="hukuk/telefon-gorusmesi-kaydetmek-suc-mu.html">İncele →</a>
+        </div>
+		 <div class="article-card is">
+            <span class="tag">İş Hukuku</span>
+            <h4>İş Sözleşmesi Türleri</h4>
+            <p>İş sözleşmesi türleri nelerdir.</p>
+            <a href="hukuk/is-sozlesmesi-turleri-nelerdir.html">İncele →</a>
+        </div>
+        <div class="article-card is">
+            <span class="tag">İş Hukuku</span>
+            <h4>İşçi Alacakları ve Kıdem</h4>
+            <p>Tazminat hesaplama ve arabuluculuk süreci.</p>
+            <a href="hukuk/isci-alacaklari.html">İncele →</a>
+        </div>
+		  <div class="article-card is">
+            <span class="tag">İş Hukuku</span>
+            <h4>Fazla Mesai Ücreti Nedir, Nasıl Hesaplanır?</h4>
+            <p>Fazla mesai, işçinin haftalık yasal çalışma süresini aşacak şekilde çalıştırılması halinde gündeme gelir.</p>
+            <a href="hukuk/fazla-mesai-ucreti-nasil-hesaplanir.html">İncele →</a>
+        </div>
+		 <div class="article-card is">
+            <span class="tag">İş Hukuku</span>
+            <h4>İşe İade Davası Nedir?</h4>
+            <p>İşçinin, eski işine dönmesini sağlamak amacıyla açtığı davadır.</p>
+            <a href="hukuk/ise-iade-davasi-nedir.html">İncele →</a>
+        </div>
+		<div class="article-card is">
+            <span class="tag">İş Hukuku</span>
+            <h4>İşten Çıkarma Yasağı Nedir?</h4>
+            <p>Belirli olağanüstü dönemlerde işçilerin iş güvencesini korumak amacıyla işverenin tek taraflı fesih yetkisinin geçici sınırlandırılması.</p>
+            <a href="hukuk/isten-cikarma-yasagi-nedir.html">İncele →</a>
+        </div>
+		<div class="article-card is">
+            <span class="tag">İş Hukuku</span>
+            <h4>Kıdem Tazminatı Şartları?</h4>
+            <p>Belirli şartları taşıyan işçiye, iş sözleşmesinin sona ermesi halinde, işveren tarafından yapılması gereken ödeme.</p>
+            <a href="hukuk/kidem-tazminati.html">İncele →</a>
+        </div>
+        <div class="article-card tazminat">
+            <span class="tag">Tazminat Hukuku</span>
+            <h4>Trafik Kazası Sonrası  Tazminat Hakları</h4>
+            <p>Bedensel zarar ve araç değer kaybı talepleri.</p>
+            <a href="hukuk/trafik-kazasi-sonrasi-tazminat-haklari.html">İncele →</a>
+        </div>
+		<div class="article-card tazminat">
+            <span class="tag">Tazminat Hukuku</span>
+            <h4>İş Kazası Sonrası Tazminat Hakkı</h4>
+            <p>İş kazası sonrası tazminat talepleri.</p>
+            <a href="hukuk/is-kazasi-sonrasi-tazminat-haklari.html">İncele →</a>
+        </div>
+        <div class="article-card icra">
+            <span class="tag">İcra Hukuku</span>
+            <h4>İcra Takibi Süreçleri</h4>
+            <p>Alacak tahsili ve icra takibine itiraz yolları.</p>
+            <a href="hukuk/icra.html">İncele →</a>
+        </div>
+        <div class="article-card tuketici">
+            <span class="tag">Tüketici Hukuku</span>
+            <h4>Ayıplı Mal ve Hizmetlere Karşı Korunma</h4>
+            <p>Ayıplı mal ve Hakem Heyeti başvuruları.</p>
+            <a href="hukuk/tuketici-haklari.html">İncele →</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Av. Pelin Dönmez - Tüm Hakları Saklıdır.</p>
+    <small>Uşak Barosu'na kayıtlı avukat olarak Karahallı'da hizmet verilmektedir.</small>
+</footer>
+
+<script>
+function filterSelection(c) {
+  var x, i;
+  x = document.getElementsByClassName("article-card");
+  if (c == "all") c = "";
+  for (i = 0; i < x.length; i++) {
+    x[i].classList.remove("show");
+    if (x[i].className.indexOf(c) > -1) {
+        x[i].classList.add("show");
+    }
+  }
+  
+  // Aktif buton seçimi
+  var btns = document.getElementsByClassName("filter-btn");
+  for (var j = 0; j < btns.length; j++) {
+      btns[j].classList.remove("active");
+  }
+  // Tıklanan butonu aktif yap
+  if(event && event.currentTarget) {
+      event.currentTarget.classList.add("active");
+  }
+}
+
+// İlk açılışta hepsini göster
+filterSelection('all');
+</script>
+
+</body>
+</html>
