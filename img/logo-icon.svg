@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Lacivert Arka Plan -->
+  <rect width="120" height="120" rx="18" fill="#002d5b" />
+  
+  <!-- Altın Sarısı İnce İç Çerçeve -->
+  <rect x="8" y="8" width="104" height="104" rx="12" fill="none" stroke="#c5a059" stroke-width="2" />
+  
+  <!-- Üst Dekoratif Terazi / Denge Çizgisi -->
+  <line x1="40" y1="30" x2="80" y2="30" stroke="#c5a059" stroke-width="2" stroke-linecap="round" />
+  <circle cx="60" cy="30" r="3" fill="#c5a059" />
+  
+  <!-- PD Kurumsal Monogram -->
+  <text x="60" y="75" font-family="Georgia, &#39;Playfair Display&#39;, serif" font-size="44" font-weight="bold" fill="#c5a059" text-anchor="middle" letter-spacing="2">PD</text>
+  
+  <!-- Alt Dekoratif Çizgi -->
+  <line x1="45" y1="90" x2="75" y2="90" stroke="#c5a059" stroke-width="1.5" stroke-linecap="round" />
+</svg>
